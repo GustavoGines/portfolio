@@ -17,7 +17,7 @@ const Hero = () => {
             <a href="#projects" className="btn btn-primary">
               Ver Proyectos <ChevronRight size={18} style={{ display: 'inline', verticalAlign: 'middle', marginLeft: '4px' }} />
             </a>
-            <a href="#" className="btn btn-outline">
+            <a href="/CV_Gustavo_Gines.pdf" download="CV_Gustavo_Gines.pdf" className="btn btn-outline">
               <Download size={18} style={{ display: 'inline', verticalAlign: 'middle', marginRight: '8px' }} /> Descargar CV
             </a>
           </div>
