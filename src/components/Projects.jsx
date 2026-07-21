@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link as LinkIcon, X as CloseIcon } from 'lucide-react';
+import { X as CloseIcon } from 'lucide-react';
 
 const GithubIcon = ({ size = 24 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -15,7 +15,6 @@ const Projects = () => {
       title: "Sistema POS & License Server",
       description: "Plataforma integral de Punto de Venta (POS) con servidor de licencias propio. Arquitectura distribuida (Backend, Frontend Desktop, Servidor de Licencias). Panel administrativo construido con Filament, gestión de stock en tiempo real y control de accesos.",
       tags: ["Laravel", "Filament", "Flutter Desktop", "MySQL", "Multi-repo"],
-      link: "#",
       github: "https://github.com/GustavoGines/pos-base-api",
       github2: "https://github.com/GustavoGines/pos-base-flutter",
       github3: "https://github.com/GustavoGines/pos-license-server",
@@ -29,7 +28,6 @@ const Projects = () => {
       title: "180App (Mobile & Backend API)",
       description: "Ecosistema Full Stack para aplicación móvil. Backend RESTful en Laravel 12 documentado con Swagger/OpenAPI. Integración con Firebase para notificaciones, AWS S3 para almacenamiento en la nube y Mailgun. Cliente móvil nativo en Flutter.",
       tags: ["Flutter", "Laravel 12", "Firebase", "AWS S3", "Swagger"],
-      link: "#",
       github: "https://github.com/GustavoGines/180-API",
       github2: "https://github.com/GustavoGines/180-flutter",
       details: {
@@ -42,7 +40,6 @@ const Projects = () => {
       title: "Plataforma E-Commerce Web",
       description: "E-commerce escalable desarrollado con Laravel 13 y Livewire 3 (Volt) para una UI altamente reactiva. Integración de pasarela de pagos con MercadoPago, exportación de reportes en Excel y autenticación social (OAuth) vía Laravel Socialite.",
       tags: ["Laravel 13", "Livewire 3", "MercadoPago", "Tailwind CSS", "OAuth"],
-      link: "#",
       github: "https://github.com/GustavoGines/E-commerce-Web",
       details: {
         problem: "Construir una tienda en línea desde cero que no solo fuera rápida, sino que tuviera capacidades avanzadas de administración, reportes en Excel y pasarelas de pago locales sin depender de CMS pesados.",
@@ -93,9 +90,6 @@ const Projects = () => {
                       <GithubIcon size={20} />
                     </a>
                   )}
-                  <a href={project.link} target="_blank" rel="noreferrer" title="Demo">
-                    <LinkIcon size={20} />
-                  </a>
                 </div>
               </div>
             </div>
@@ -147,9 +141,6 @@ const Projects = () => {
                       <GithubIcon size={20} />
                     </a>
                   )}
-                  <a href={selectedProject.link} target="_blank" rel="noreferrer" title="Demo">
-                    <LinkIcon size={20} />
-                  </a>
               </div>
             </div>
           </div>
