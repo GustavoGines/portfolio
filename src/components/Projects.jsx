@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X as CloseIcon } from 'lucide-react';
+import { Link as LinkIcon, X as CloseIcon } from 'lucide-react';
 
 const GithubIcon = ({ size = 24 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -41,6 +41,7 @@ const Projects = () => {
       title: "Plataforma E-Commerce Web",
       description: "E-commerce escalable desarrollado con Laravel 13 y Livewire 3 (Volt) para una UI altamente reactiva. Integración de pasarela de pagos con MercadoPago, exportación de reportes en Excel y autenticación social (OAuth) vía Laravel Socialite.",
       tags: ["Laravel 13", "Livewire 3", "MercadoPago", "Tailwind CSS", "OAuth"],
+      link: "https://jcgelectronica.com.ar/",
       github: "https://github.com/GustavoGines/E-commerce-Web",
       details: {
         problem: "Construir una tienda en línea desde cero que no solo fuera rápida, sino que tuviera capacidades avanzadas de administración, reportes en Excel y pasarelas de pago locales sin depender de CMS pesados.",
@@ -89,6 +90,11 @@ const Projects = () => {
                   {project.github3 && (
                     <a href={project.github3} target="_blank" rel="noreferrer" title="Ver Código (Otros / Servidor de Licencias)">
                       <GithubIcon size={20} />
+                    </a>
+                  )}
+                  {project.link && (
+                    <a href={project.link} target="_blank" rel="noreferrer" title="Demo / Ver en vivo">
+                      <LinkIcon size={20} />
                     </a>
                   )}
                 </div>
@@ -152,6 +158,11 @@ const Projects = () => {
                   {selectedProject.github3 && (
                     <a href={selectedProject.github3} target="_blank" rel="noreferrer" title="Ver Código (Otros / Servidor de Licencias)">
                       <GithubIcon size={20} />
+                    </a>
+                  )}
+                  {selectedProject.link && (
+                    <a href={selectedProject.link} target="_blank" rel="noreferrer" title="Demo / Ver en vivo">
+                      <LinkIcon size={20} />
                     </a>
                   )}
               </div>
