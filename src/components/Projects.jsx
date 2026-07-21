@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link as LinkIcon } from 'lucide-react';
+import React, { useState } from 'react';
+import { Link as LinkIcon, X as CloseIcon } from 'lucide-react';
 
 const GithubIcon = ({ size = 24 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -8,6 +8,8 @@ const GithubIcon = ({ size = 24 }) => (
 );
 
 const Projects = () => {
+  const [selectedProject, setSelectedProject] = useState(null);
+
   const projects = [
     {
       title: "Sistema POS & License Server",
@@ -16,7 +18,12 @@ const Projects = () => {
       link: "#",
       github: "https://github.com/GustavoGines/pos-base-api",
       github2: "https://github.com/GustavoGines/pos-base-flutter",
-      github3: "https://github.com/GustavoGines/pos-license-server"
+      github3: "https://github.com/GustavoGines/pos-license-server",
+      details: {
+        problem: "Desarrollar un sistema de Punto de Venta escalable para múltiples clientes, garantizando que el acceso y uso del software estuviera controlado mediante un sistema de licencias centralizado y seguro, previniendo la piratería.",
+        solution: "Se optó por una arquitectura distribuida. El backend principal y el panel de administración se construyeron con Laravel y Filament para una gestión ágil. El cliente POS fue desarrollado en Flutter Desktop para un rendimiento nativo. Finalmente, se construyó un servidor de licencias independiente que se comunica vía API para validar sesiones y expiraciones en tiempo real.",
+        results: "Un ecosistema robusto (Multi-repo) que permite desplegar actualizaciones independientes y mantener el control total sobre los clientes activos y la facturación, con sincronización en tiempo real."
+      }
     },
     {
       title: "180App (Mobile & Backend API)",
@@ -24,16 +31,30 @@ const Projects = () => {
       tags: ["Flutter", "Laravel 12", "Firebase", "AWS S3", "Swagger"],
       link: "#",
       github: "https://github.com/GustavoGines/180-API",
-      github2: "https://github.com/GustavoGines/180-flutter"
+      github2: "https://github.com/GustavoGines/180-flutter",
+      details: {
+        problem: "Crear el backend y la app móvil de un sistema moderno que requería alta disponibilidad, notificaciones en tiempo real y almacenamiento escalable de archivos multimedia para los usuarios.",
+        solution: "Backend API RESTful puro con Laravel 12, fuertemente tipado y documentado con Swagger/OpenAPI para facilitar el trabajo del equipo móvil. Se integró Firebase Cloud Messaging para notificaciones push, y AWS S3 para el almacenamiento seguro de recursos. La app móvil se desarrolló en Flutter.",
+        results: "Una API rápida, bien documentada y fácil de consumir, y una app móvil fluida con notificaciones confiables. El uso de AWS S3 redujo la carga del servidor principal."
+      }
     },
     {
       title: "Plataforma E-Commerce Web",
       description: "E-commerce escalable desarrollado con Laravel 13 y Livewire 3 (Volt) para una UI altamente reactiva. Integración de pasarela de pagos con MercadoPago, exportación de reportes en Excel y autenticación social (OAuth) vía Laravel Socialite.",
       tags: ["Laravel 13", "Livewire 3", "MercadoPago", "Tailwind CSS", "OAuth"],
       link: "#",
-      github: "https://github.com/GustavoGines/E-commerce-Web"
+      github: "https://github.com/GustavoGines/E-commerce-Web",
+      details: {
+        problem: "Construir una tienda en línea desde cero que no solo fuera rápida, sino que tuviera capacidades avanzadas de administración, reportes en Excel y pasarelas de pago locales sin depender de CMS pesados.",
+        solution: "Se utilizó Laravel 13 junto con Livewire 3 (Volt) para obtener la interactividad de una SPA (Single Page Application) sin la complejidad de usar React/Vue en el frontend. Se integró la SDK de MercadoPago para procesar cobros de forma segura y Laravel Socialite para Login rápido con Google/Facebook.",
+        results: "Un e-commerce altamente reactivo y SEO-friendly. Los administradores pueden exportar reportes de ventas complejos en Excel en segundos."
+      }
     }
   ];
+
+  const closeModal = () => {
+    setSelectedProject(null);
+  };
 
   return (
     <section id="projects" className="projects">
@@ -50,7 +71,15 @@ const Projects = () => {
                     <span key={i}>{tag}</span>
                   ))}
                 </div>
-                <div className="project-links">
+                
+                <button 
+                  className="btn btn-outline btn-sm read-more-btn"
+                  onClick={() => setSelectedProject(project)}
+                >
+                  Ver Caso de Estudio
+                </button>
+
+                <div className="project-links mt-4">
                   <a href={project.github} target="_blank" rel="noreferrer" title="Ver Código (Backend/API)">
                     <GithubIcon size={20} />
                   </a>
@@ -73,6 +102,59 @@ const Projects = () => {
           ))}
         </div>
       </div>
+
+      {/* Modal */}
+      {selectedProject && (
+        <div className="modal-overlay" onClick={closeModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={closeModal}>
+              <CloseIcon size={24} />
+            </button>
+            <h3 className="modal-title">{selectedProject.title}</h3>
+            
+            <div className="modal-section">
+              <h4>El Problema / Desafío</h4>
+              <p>{selectedProject.details.problem}</p>
+            </div>
+            
+            <div className="modal-section">
+              <h4>La Solución / Arquitectura</h4>
+              <p>{selectedProject.details.solution}</p>
+            </div>
+            
+            <div className="modal-section">
+              <h4>Resultados</h4>
+              <p>{selectedProject.details.results}</p>
+            </div>
+
+            <div className="modal-footer">
+              <div className="project-tags">
+                {selectedProject.tags.map((tag, i) => (
+                  <span key={i}>{tag}</span>
+                ))}
+              </div>
+              <div className="project-links">
+                  <a href={selectedProject.github} target="_blank" rel="noreferrer" title="Ver Código (Backend/API)">
+                    <GithubIcon size={20} />
+                  </a>
+                  {selectedProject.github2 && (
+                    <a href={selectedProject.github2} target="_blank" rel="noreferrer" title="Ver Código (Frontend/Cliente)">
+                      <GithubIcon size={20} />
+                    </a>
+                  )}
+                  {selectedProject.github3 && (
+                    <a href={selectedProject.github3} target="_blank" rel="noreferrer" title="Ver Código (Otros / Servidor de Licencias)">
+                      <GithubIcon size={20} />
+                    </a>
+                  )}
+                  <a href={selectedProject.link} target="_blank" rel="noreferrer" title="Demo">
+                    <LinkIcon size={20} />
+                  </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
