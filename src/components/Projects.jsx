@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link as LinkIcon, X as CloseIcon } from 'lucide-react';
+import { Link as LinkIcon, Youtube, X as CloseIcon } from 'lucide-react';
 
 const GithubIcon = ({ size = 24 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -23,6 +23,7 @@ const Projects = () => {
         solution: "Se optó por una arquitectura distribuida. El backend principal y el panel de administración se construyeron con Laravel y Filament para una gestión ágil. El cliente POS fue desarrollado en Flutter Desktop para un rendimiento nativo. Finalmente, se construyó un servidor de licencias independiente que se comunica vía API para validar sesiones y expiraciones en tiempo real.",
         results: "Un ecosistema robusto (Multi-repo) que permite desplegar actualizaciones independientes y mantener el control total sobre los clientes activos y la facturación, con sincronización en tiempo real."
       },
+      youtubeLink: "https://youtu.be/PRCb-ee7Lkc",
       youtubeEmbed: "https://www.youtube.com/embed/PRCb-ee7Lkc"
     },
     {
@@ -92,6 +93,11 @@ const Projects = () => {
                       <GithubIcon size={20} />
                     </a>
                   )}
+                  {project.youtubeLink && (
+                    <a href={project.youtubeLink} target="_blank" rel="noreferrer" title="Ver Video Demo en YouTube">
+                      <Youtube size={20} />
+                    </a>
+                  )}
                   {project.link && (
                     <a href={project.link} target="_blank" rel="noreferrer" title="Demo / Ver en vivo">
                       <LinkIcon size={20} />
@@ -158,6 +164,11 @@ const Projects = () => {
                   {selectedProject.github3 && (
                     <a href={selectedProject.github3} target="_blank" rel="noreferrer" title="Ver Código (Otros / Servidor de Licencias)">
                       <GithubIcon size={20} />
+                    </a>
+                  )}
+                  {selectedProject.youtubeLink && (
+                    <a href={selectedProject.youtubeLink} target="_blank" rel="noreferrer" title="Ver Video Demo en YouTube">
+                      <Youtube size={20} />
                     </a>
                   )}
                   {selectedProject.link && (
