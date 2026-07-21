@@ -22,7 +22,8 @@ const Projects = () => {
         problem: "Desarrollar un sistema de Punto de Venta escalable para múltiples clientes, garantizando que el acceso y uso del software estuviera controlado mediante un sistema de licencias centralizado y seguro, previniendo la piratería.",
         solution: "Se optó por una arquitectura distribuida. El backend principal y el panel de administración se construyeron con Laravel y Filament para una gestión ágil. El cliente POS fue desarrollado en Flutter Desktop para un rendimiento nativo. Finalmente, se construyó un servidor de licencias independiente que se comunica vía API para validar sesiones y expiraciones en tiempo real.",
         results: "Un ecosistema robusto (Multi-repo) que permite desplegar actualizaciones independientes y mantener el control total sobre los clientes activos y la facturación, con sincronización en tiempo real."
-      }
+      },
+      youtubeEmbed: "https://www.youtube.com/embed/PRCb-ee7Lkc"
     },
     {
       title: "180App (Mobile & Backend API)",
@@ -105,6 +106,18 @@ const Projects = () => {
               <CloseIcon size={24} />
             </button>
             <h3 className="modal-title">{selectedProject.title}</h3>
+
+            {selectedProject.youtubeEmbed && (
+              <div className="modal-video-container">
+                <iframe 
+                  src={selectedProject.youtubeEmbed} 
+                  title="YouTube video player" 
+                  frameBorder="0" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                  allowFullScreen
+                ></iframe>
+              </div>
+            )}
             
             <div className="modal-section">
               <h4>El Problema / Desafío</h4>
