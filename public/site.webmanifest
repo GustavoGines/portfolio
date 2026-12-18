@@ -1,0 +1,18 @@
+{
+  "name": "Dev4U — Software a medida & IA",
+  "short_name": "Dev4U",
+  "description": "Desarrollamos para vos. Sistemas POS/ERP (Caja4U), E-Commerce SaaS Multi-Tenant, Plataformas Web CRM y Agentes de IA.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050c19",
+  "theme_color": "#050c19",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

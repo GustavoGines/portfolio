@@ -1,54 +1,71 @@
 import React from 'react';
-import { Database, Server, Layout, Settings } from 'lucide-react';
+import { Server, MonitorSmartphone, Cpu, ShieldCheck, Workflow } from 'lucide-react';
+import { ENGINEERING_PILLARS, DELIVERY_PROCESS } from '../data/skills';
+
+const ICON_MAP = {
+  server: Server,
+  devices: MonitorSmartphone,
+  cpu: Cpu,
+  shield: ShieldCheck,
+};
 
 const Skills = () => {
   return (
-    <section id="skills" className="skills">
+    <section id="skills" className="process-section">
       <div className="container">
-        <h2 className="section-title">Habilidades Técnicas</h2>
-        <div className="skills-grid">
-          
-          <div className="skill-category">
-            <h3><Server size={24} color="var(--accent-color)" /> Backend & Arquitectura</h3>
-            <ul>
-              <li>PHP 8+ / Laravel 12 / Codeigniter</li>
-              <li>NodeJs / Express / WebSockets</li>
-              <li>APIs RESTful & SOAP</li>
-              <li>Integraciones Cloud (AWS S3, Firebase)</li>
-            </ul>
-          </div>
+        <div className="section-header">
+          <span className="section-eyebrow">
+            <Cpu size={14} /> Arquitectura &amp; Stack Tecnológico
+          </span>
+          <h2 className="section-title">
+            Tecnología dominada en{' '}
+            <span className="text-gradient">entornos reales de producción</span>
+          </h2>
+          <p className="section-subtitle">
+            Stack moderno enfocado en confiabilidad transaccional, aislamiento Multi-Tenant,
+            integración directa con hardware comercial, seguridad criptográfica y pruebas
+            automatizadas en CI/CD.
+          </p>
+        </div>
 
-          <div className="skill-category">
-            <h3><Layout size={24} color="var(--accent-color)" /> Frontend & Móvil</h3>
-            <ul>
-              <li>React / Vite / JSX</li>
-              <li>Flutter (Mobile & Windows Desktop)</li>
-              <li>Tailwind CSS / Bootstrap / CSS3</li>
-              <li>Estado & Formularios (Zod, Hook Form)</li>
-              <li>Gráficos (Recharts) & UI Moderna</li>
-            </ul>
-          </div>
+        <div className="stack-grid">
+          {ENGINEERING_PILLARS.map((pillar) => {
+            const IconComponent = ICON_MAP[pillar.iconKey] || Server;
+            return (
+              <article className="stack-card" key={pillar.id}>
+                <div className="stack-card-head">
+                  <div className="chip-icon">
+                    <IconComponent size={20} />
+                  </div>
+                  <h3>{pillar.title}</h3>
+                </div>
+                <ul className="stack-list">
+                  {pillar.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
 
-          <div className="skill-category">
-            <h3><Database size={24} color="var(--accent-color)" /> Bases de Datos</h3>
-            <ul>
-              <li>MySQL / MariaDB / SQL (DML)</li>
-              <li>Doctrine / Eloquent ORM</li>
-              <li>MongoDB (Deseado)</li>
-              <li>Diseño de Modelos Relacionales</li>
-            </ul>
-          </div>
+        <div className="section-header" style={{ marginBottom: '2.25rem' }}>
+          <span className="section-eyebrow">
+            <Workflow size={14} /> Metodología Dev4U
+          </span>
+          <h3 className="section-title" style={{ fontSize: 'clamp(1.55rem, 2.6vw, 2.05rem)' }}>
+            De la idea o Figma a producción sin improvisaciones
+          </h3>
+        </div>
 
-          <div className="skill-category">
-            <h3><Settings size={24} color="var(--accent-color)" /> Herramientas & DevOps</h3>
-            <ul>
-              <li>Git / GitHub / GitFlow</li>
-              <li>Scrum & Metodologías Ágiles</li>
-              <li>CI/CD / Docker</li>
-              <li>Swagger (OpenAPI)</li>
-            </ul>
-          </div>
-
+        <div className="process-grid">
+          {DELIVERY_PROCESS.map((item) => (
+            <article className="process-step" key={item.step}>
+              <span className="process-number">{item.step}</span>
+              <h4>{item.title}</h4>
+              <p>{item.description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

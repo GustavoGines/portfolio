@@ -1,10 +1,129 @@
 <!doctype html>
-<html lang="en">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portafolio-profesional</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://dev4u.com.ar/" />
+
+    <title>Dev4U · Software a Medida, Sistemas POS/ERP &amp; IA | Gustavo Ginés</title>
+    <meta
+      name="description"
+      content="Dev4U — Software comercial a medida e Inteligencia Artificial en Argentina y LATAM. Caja4U POS/ERP con facturación ARCA/AFIP, plataformas SaaS E-Commerce Multi-Tenant (B2C/B2B) y Agentes de IA en WhatsApp. Fundado por Gustavo Alejandro Ginés (Full Stack Engineer · UTN)."
+    />
+    <meta
+      name="keywords"
+      content="Dev4U, Caja4U POS, sistema punto de venta AFIP ARCA, desarrollo de software Argentina, SaaS Multi-Tenant Laravel 13, agentes IA WhatsApp, e-commerce mayorista B2B, Flutter Windows Android, Gustavo Alejandro Ginés, Formosa Argentina"
+    />
+    <meta name="author" content="Gustavo Alejandro Ginés — Dev4U" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#050c19" />
+
+    <!-- Open Graph / WhatsApp / LinkedIn / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Dev4U" />
+    <meta property="og:url" content="https://dev4u.com.ar/" />
+    <meta
+      property="og:title"
+      content="Dev4U · Software a Medida, Sistemas POS/ERP & IA | Gustavo Ginés"
+    />
+    <meta
+      property="og:description"
+      content="Sistemas POS/ERP offline con ARCA/AFIP (Caja4U), plataformas SaaS E-Commerce Multi-Tenant, CRM a medida y Agentes Autónomos de IA en WhatsApp."
+    />
+    <meta property="og:image" content="https://dev4u.com.ar/og-dev4u.jpg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="684" />
+    <meta property="og:image:alt" content="Dev4U — Desarrollamos para vos" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Dev4U · Software a Medida, Sistemas POS/ERP & IA | Gustavo Ginés"
+    />
+    <meta
+      name="twitter:description"
+      content="Caja4U POS/ERP Fiscal, SaaS E-Commerce B2C/B2B, Plataformas Web CRM y Agentes de IA 24/7 para WhatsApp."
+    />
+    <meta name="twitter:image" content="https://dev4u.com.ar/og-dev4u.jpg" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org JSON-LD Dual: Organization/ProfessionalService (Dev4U) + Person (Gustavo Ginés) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["Organization", "ProfessionalService"],
+            "@id": "https://dev4u.com.ar/#organization",
+            "name": "Dev4U",
+            "alternateName": "Dev4U Software",
+            "slogan": "Desarrollamos para vos",
+            "url": "https://dev4u.com.ar/",
+            "logo": "https://dev4u.com.ar/favicon.svg",
+            "image": "https://dev4u.com.ar/og-dev4u.jpg",
+            "description": "Estudio de ingeniería de software comercial a medida, sistemas POS/ERP con facturación ARCA/AFIP (Caja4U), plataformas SaaS E-Commerce Multi-Tenant y Agentes Autónomos de Inteligencia Artificial para WhatsApp.",
+            "telephone": "+54-9-3704-36-7202",
+            "email": "contacto@dev4u.com.ar",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Formosa",
+              "addressRegion": "Formosa",
+              "addressCountry": "AR"
+            },
+            "areaServed": ["AR", "LATAM"],
+            "founder": {
+              "@id": "https://dev4u.com.ar/#founder"
+            },
+            "sameAs": [
+              "https://www.instagram.com/dev4u.software/",
+              "https://www.youtube.com/@Dev4U.software",
+              "https://www.facebook.com/profile.php?id=61596667034587",
+              "https://github.com/GustavoGines"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://dev4u.com.ar/#founder",
+            "name": "Gustavo Alejandro Ginés",
+            "jobTitle": "Fundador & Lead Full Stack / AI Engineer",
+            "url": "https://dev4u.com.ar/#founder",
+            "image": "https://dev4u.com.ar/profile.jpg",
+            "email": "ginesparker95@gmail.com",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Universidad Tecnológica Nacional (UTN — Facultad Regional Resistencia)"
+            },
+            "worksFor": {
+              "@id": "https://dev4u.com.ar/#organization"
+            },
+            "knowsAbout": [
+              "Laravel",
+              "PHP 8.4",
+              "Livewire",
+              "Flutter Desktop & Mobile",
+              "Multi-Tenant SaaS Architecture",
+              "ARCA / AFIP Electronic Invoicing",
+              "AI Agents & OpenAI Tool Calling"
+            ],
+            "sameAs": [
+              "https://www.linkedin.com/in/gustavo-alejandro-gines/",
+              "https://github.com/GustavoGines"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
