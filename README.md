@@ -75,5 +75,5 @@ pnpm preview
    - Si desplegás en **Vercel**: delegar a `ns1.vercel-dns.com` y `ns2.vercel-dns.com` (o delegar a **Cloudflare** gratis y apuntar registro `A` `@` a `76.76.21.21` y `CNAME` `www` a `cname.vercel-dns.com`).
 2. **Dominio Principal & Redirección:**
    - Configurar `dev4u.com.ar` como dominio primario y `www.dev4u.com.ar` con redirección `308` hacia `https://dev4u.com.ar`.
-3. **Correo Corporativo (`contacto@dev4u.com.ar`):**
-   - Si usás **Cloudflare Email Routing** (gratuito), podés redirigir instantáneamente todo lo que llegue a `contacto@dev4u.com.ar` (y `gustavo@dev4u.com.ar`) directo a tu bandeja actual sin costo mensual, o vincular Google Workspace / Zoho Mail.
+3. **Correo Oficial Dev4U:**
+   - El canal oficial de correo configurado en todo el sitio, metadatos Schema.org y CV es **`dev4u.software@gmail.com`** (junto al correo directo del fundador `ginesparker95@gmail.com`).

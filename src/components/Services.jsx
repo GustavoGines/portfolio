@@ -50,8 +50,36 @@ const Services = ({ onSelectService }) => {
                 <span className="solution-ribbon">{item.ribbon}</span>
 
                 <div className="solution-header">
-                  <div className="service-icon-box">
-                    <IconComponent size={24} />
+                  <div
+                    className={`service-icon-box ${
+                      item.brandVideo
+                        ? 'service-icon-box--video'
+                        : item.brandIcon
+                          ? 'service-icon-box--brand'
+                          : ''
+                    }`}
+                  >
+                    {item.brandVideo ? (
+                      <video
+                        src={item.brandVideo}
+                        poster={item.brandPoster}
+                        className="brand-emblem-video"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        aria-hidden="true"
+                      />
+                    ) : item.brandIcon ? (
+                      <img
+                        src={item.brandIcon}
+                        alt=""
+                        className="brand-emblem-img"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <IconComponent size={24} />
+                    )}
                   </div>
                   <h3>{item.title}</h3>
                 </div>

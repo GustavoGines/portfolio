@@ -5,7 +5,6 @@ import {
   Download,
   UserCheck,
   Bot,
-  Cpu,
 } from 'lucide-react';
 import { IMPACT_METRICS } from '../data/metrics';
 import { DEV4U_SOCIALS, buildWhatsAppLink } from '../data/socials';
@@ -96,8 +95,12 @@ const Hero = () => {
               </div>
 
               <div className="hero-floating-chip hero-floating-chip--bottom">
-                <div className="chip-icon">
-                  <Cpu size={18} />
+                <div className="chip-icon chip-icon--brand">
+                  <img
+                    src="/projects/caja4u-mark.webp"
+                    alt=""
+                    className="brand-emblem-img"
+                  />
                 </div>
                 <div>
                   <div className="chip-title">Caja4U POS &amp; SaaS</div>

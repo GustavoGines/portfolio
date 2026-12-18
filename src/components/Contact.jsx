@@ -278,7 +278,7 @@ const Contact = ({ selectedService }) => {
                     <Mail size={19} />
                   </div>
                   <div>
-                    <span className="channel-label">Email Institucional Dev4U</span>
+                    <span className="channel-label">Email Oficial Dev4U</span>
                     <span className="channel-value">{DEV4U_SOCIALS.corporateEmail}</span>
                   </div>
                 </a>

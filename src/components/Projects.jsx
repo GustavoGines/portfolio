@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   ExternalLink,
   X,
@@ -7,10 +7,13 @@ import {
   FolderGit2,
   Lock,
   Play,
+  Pause,
   Images,
   Bot,
   Mic,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { PROJECT_CATEGORIES, PROJECTS_DATA } from '../data/projects';
 
@@ -47,20 +50,234 @@ const YoutubeSvg = ({ size = 15 }) => (
   </svg>
 );
 
+const usePrefersReducedMotion = () => {
+  const [reduced, setReduced] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handler = (e) => setReduced(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  return reduced;
+};
+
+/* Exterior Card Screenshot Header with Smooth Auto-Carousel */
+const ProjectCardCarousel = ({
+  project,
+  cardIndex,
+  sectionVisible,
+  reducedMotion,
+  onOpenModal,
+}) => {
+  const slides = useMemo(
+    () =>
+      project.gallery?.length > 0
+        ? project.gallery
+        : [{ src: project.previewImage, label: project.windowTitle, caption: project.previewAlt }],
+    [project.gallery, project.previewImage, project.windowTitle, project.previewAlt]
+  );
+
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [loadedIndices, setLoadedIndices] = useState(() => new Set([0]));
+  const [hovered, setHovered] = useState(false);
+
+  // Preload next slide seamlessly so crossfade never flickers
+  useEffect(() => {
+    if (slides.length <= 1 || !sectionVisible) return;
+    const nextIdx = (slideIdx + 1) % slides.length;
+    const img = new Image();
+    img.src = slides[nextIdx].src;
+    img.onload = () => {
+      setLoadedIndices((prev) => {
+        if (prev.has(nextIdx)) return prev;
+        const copy = new Set(prev);
+        copy.add(nextIdx);
+        return copy;
+      });
+    };
+  }, [slideIdx, slides, sectionVisible]);
+
+  // Automatic rotation when visible, not hovered, and motion allowed
+  useEffect(() => {
+    if (slides.length <= 1 || !sectionVisible || hovered || reducedMotion) {
+      return undefined;
+    }
+    const intervalMs = 3700 + (cardIndex % 3) * 450;
+    const id = setInterval(() => {
+      setSlideIdx((prev) => {
+        const next = (prev + 1) % slides.length;
+        setLoadedIndices((s) => {
+          if (s.has(next)) return s;
+          const copy = new Set(s);
+          copy.add(next);
+          return copy;
+        });
+        return next;
+      });
+    }, intervalMs);
+
+    return () => clearInterval(id);
+  }, [slides.length, sectionVisible, hovered, reducedMotion, cardIndex]);
+
+  const activeSlide = slides[slideIdx] || slides[0];
+  const hasVideo = project.videos?.length > 0;
+
+  const handleDotClick = (e, idx) => {
+    e.stopPropagation();
+    setLoadedIndices((prev) => {
+      const copy = new Set(prev);
+      copy.add(idx);
+      return copy;
+    });
+    setSlideIdx(idx);
+  };
+
+  return (
+    <div
+      className="project-screenshot-header"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onClick={() => onOpenModal(project, slideIdx)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpenModal(project, slideIdx);
+        }
+      }}
+      aria-label={`Abrir galería y arquitectura de ${project.title}`}
+    >
+      <div className="preview-topbar preview-topbar--overlay">
+        <span className="preview-category-badge">{project.filterCategory}</span>
+        <span className="preview-status-badge">{project.statusBadge}</span>
+      </div>
+
+      <div className="screenshot-browser-frame">
+        <div className="preview-window-dots">
+          <div className="preview-dots-left">
+            <span />
+            <span />
+            <span />
+          </div>
+          <span className="preview-window-url">
+            {slides.length > 1 && activeSlide.label
+              ? `${project.windowTitle.split('·')[0].trim()} · ${activeSlide.label}`
+              : project.windowTitle}
+          </span>
+        </div>
+
+        <div className="screenshot-img-wrap">
+          {slides.map((slide, idx) => {
+            if (!loadedIndices.has(idx) && idx !== slideIdx) return null;
+            const isCurrent = idx === slideIdx;
+            if (slide.videoSrc) {
+              return (
+                <div
+                  key={slide.videoSrc}
+                  className={`screenshot-video-slide screenshot-img--slide ${isCurrent ? 'is-active' : ''}`}
+                >
+                  <video
+                    src={slide.videoSrc}
+                    poster={slide.src}
+                    className="screenshot-brand-video"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                  />
+                </div>
+              );
+            }
+            return (
+              <img
+                key={slide.src}
+                src={slide.src}
+                alt={slide.caption || project.previewAlt}
+                className={`screenshot-img screenshot-img--slide ${isCurrent ? 'is-active' : ''}`}
+                loading={idx === 0 ? 'lazy' : 'eager'}
+              />
+            );
+          })}
+
+          {slides.length > 1 && (
+            <div className="card-carousel-dots" aria-hidden="true">
+              {slides.map((s, idx) => (
+                <span
+                  key={s.src}
+                  className={`card-carousel-dot ${idx === slideIdx ? 'is-active' : ''}`}
+                  onClick={(e) => handleDotClick(e, idx)}
+                />
+              ))}
+            </div>
+          )}
+
+          {hasVideo ? (
+            <span className="screenshot-play-pill">
+              <Play size={13} fill="currentColor" />
+              <span>
+                {project.videos.length > 1
+                  ? `${project.videos.length} Videos Demo`
+                  : 'Ver Video Demo'}
+              </span>
+            </span>
+          ) : slides.length > 1 ? (
+            <span className="screenshot-play-pill">
+              <Images size={13} />
+              <span>
+                {slideIdx + 1}/{slides.length} Capturas
+              </span>
+            </span>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Projects = ({ onSelectService }) => {
   const [activeCategory, setActiveCategory] = useState('Todos');
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [modalAutoPlay, setModalAutoPlay] = useState(true);
+  const [modalImageHovered, setModalImageHovered] = useState(false);
+  const [sectionVisible, setSectionVisible] = useState(false);
+
+  const sectionRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setSectionVisible(true);
+      return undefined;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => setSectionVisible(entry.isIntersecting),
+      { threshold: 0.08 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const filteredProjects =
     activeCategory === 'Todos'
       ? PROJECTS_DATA
       : PROJECTS_DATA.filter((p) => p.filterCategory === activeCategory);
 
-  const openProjectModal = (project) => {
+  const openProjectModal = (project, initialSlide = 0) => {
     setActiveVideoIndex(0);
-    setActiveImageIndex(0);
+    setActiveImageIndex(initialSlide);
+    setModalAutoPlay(!reducedMotion);
+    setModalImageHovered(false);
     setSelectedProject(project);
   };
 
@@ -73,6 +290,12 @@ const Projects = ({ onSelectService }) => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSelectedProject(null);
+      } else if (e.key === 'ArrowRight' && selectedProject.gallery?.length > 1) {
+        setActiveImageIndex((prev) => (prev + 1) % selectedProject.gallery.length);
+      } else if (e.key === 'ArrowLeft' && selectedProject.gallery?.length > 1) {
+        setActiveImageIndex(
+          (prev) => (prev - 1 + selectedProject.gallery.length) % selectedProject.gallery.length
+        );
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -82,6 +305,26 @@ const Projects = ({ onSelectService }) => {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [selectedProject]);
+
+  const galleryList = selectedProject?.gallery || [];
+
+  // Modal internal auto-carousel
+  useEffect(() => {
+    if (
+      !selectedProject ||
+      galleryList.length <= 1 ||
+      !modalAutoPlay ||
+      modalImageHovered ||
+      reducedMotion
+    ) {
+      return undefined;
+    }
+    const timer = setInterval(() => {
+      setActiveImageIndex((prev) => (prev + 1) % galleryList.length);
+    }, 4200);
+
+    return () => clearInterval(timer);
+  }, [selectedProject, galleryList.length, modalAutoPlay, modalImageHovered, reducedMotion, activeImageIndex]);
 
   const handleRequestSimilar = (quoteOption) => {
     setSelectedProject(null);
@@ -102,24 +345,29 @@ const Projects = ({ onSelectService }) => {
       : null;
 
   const currentGalleryImage =
-    selectedProject?.gallery?.length > 0
-      ? selectedProject.gallery[activeImageIndex] || selectedProject.gallery[0]
+    galleryList.length > 0
+      ? galleryList[activeImageIndex] || galleryList[0]
       : null;
 
+  const stepGallery = (delta) => {
+    if (galleryList.length <= 1) return;
+    setActiveImageIndex((prev) => (prev + delta + galleryList.length) % galleryList.length);
+  };
+
   return (
-    <section id="projects" className="projects-section">
+    <section id="projects" className="projects-section" ref={sectionRef}>
       <div className="container">
         <div className="section-header">
           <span className="section-eyebrow">
-            <FolderGit2 size={14} /> Casos de Estudio · Sistemas en Producción
+            <FolderGit2 size={14} /> Casos de Estudio · Sistemas Desarrollados
           </span>
           <h2 className="section-title">
             Arquitecturas reales operando en{' '}
             <span className="text-gradient">comercios, empresas y la nube</span>
           </h2>
           <p className="section-subtitle">
-            Capturas reales, demos en video del canal oficial de Dev4U y desglose técnico de los 4
-            ecosistemas productivos construidos.
+            Capturas reales con recorrido automático, demos en video del canal oficial de Dev4U y
+            desglose técnico de los 5 ecosistemas comerciales construidos.
           </p>
         </div>
 
@@ -139,177 +387,164 @@ const Projects = ({ onSelectService }) => {
         </div>
 
         <div className="projects-grid">
-          {filteredProjects.map((project) => (
-            <article className="project-card" key={project.id}>
-              {project.previewImage ? (
-                <div
-                  className="project-screenshot-header"
-                  onClick={() => openProjectModal(project)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      openProjectModal(project);
-                    }
-                  }}
-                  aria-label={`Abrir vista detallada y video de ${project.title}`}
-                >
-                  <div className="preview-topbar preview-topbar--overlay">
-                    <span className="preview-category-badge">{project.filterCategory}</span>
-                    <span className="preview-status-badge">{project.statusBadge}</span>
-                  </div>
+          {filteredProjects.map((project, cardIndex) => {
+            const isWideCard = activeCategory === 'Todos' && project.featuredWide;
+            const hasVideo = project.videos?.length > 0;
+            const galleryCount = project.gallery?.length || 0;
 
-                  <div className="screenshot-browser-frame">
-                    <div className="preview-window-dots">
-                      <div className="preview-dots-left">
-                        <span />
-                        <span />
-                        <span />
-                      </div>
-                      <span className="preview-window-url">{project.windowTitle}</span>
-                    </div>
-                    <div className="screenshot-img-wrap">
-                      <img
-                        src={project.previewImage}
-                        alt={project.previewAlt}
-                        className="screenshot-img"
-                        loading="lazy"
-                      />
-                      {project.videos?.length > 0 && (
-                        <span className="screenshot-play-pill">
-                          <Play size={13} fill="currentColor" />
-                          <span>
-                            {project.videos.length > 1
-                              ? `${project.videos.length} Videos Demo`
-                              : 'Ver Video Demo'}
-                          </span>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div
-                  className={`project-preview project-preview--${project.previewTheme}`}
-                  onClick={() => openProjectModal(project)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      openProjectModal(project);
-                    }
-                  }}
-                  aria-label={`Abrir arquitectura de ${project.title}`}
-                >
-                  <div className="preview-topbar">
-                    <span className="preview-category-badge">{project.filterCategory}</span>
-                    <span className="preview-status-badge">{project.statusBadge}</span>
-                  </div>
-
-                  <div className="preview-window preview-window--ai-chat" aria-hidden="true">
-                    <div className="preview-window-dots">
-                      <div className="preview-dots-left">
-                        <span />
-                        <span />
-                        <span />
-                      </div>
-                      <span className="preview-window-url">{project.windowTitle}</span>
+            return (
+              <article
+                className={`project-card ${isWideCard ? 'project-card--wide' : ''}`}
+                key={project.id}
+              >
+                {project.previewImage ? (
+                  <ProjectCardCarousel
+                    project={project}
+                    cardIndex={cardIndex}
+                    sectionVisible={sectionVisible}
+                    reducedMotion={reducedMotion}
+                    onOpenModal={openProjectModal}
+                  />
+                ) : (
+                  <div
+                    className={`project-preview project-preview--${project.previewTheme}`}
+                    onClick={() => openProjectModal(project, 0)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openProjectModal(project, 0);
+                      }
+                    }}
+                    aria-label={`Abrir arquitectura de ${project.title}`}
+                  >
+                    <div className="preview-topbar">
+                      <span className="preview-category-badge">{project.filterCategory}</span>
+                      <span className="preview-status-badge">{project.statusBadge}</span>
                     </div>
 
-                    <div className="ai-chat-sim">
-                      <div className="ai-chat-bubble ai-chat-bubble--user">
-                        <Mic size={13} />
-                        <span>Audio (0:14) + foto de torta para 30 personas...</span>
-                      </div>
-                      <div className="ai-chat-bubble ai-chat-bubble--agent">
-                        <Bot size={14} />
-                        <span>
-                          <CheckCircle2 size={12} style={{ display: 'inline', verticalAlign: 'middle', marginRight: '4px' }} />
-                          180IA: Presupuesto calculado + pedido registrado en 180App
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="preview-metrics-row">
-                      {project.previewStats.map((stat) => (
-                        <div className="preview-mini-box" key={stat.label}>
-                          <span className="preview-mini-label">{stat.label}</span>
-                          <span className="preview-mini-val">{stat.value}</span>
+                    <div className="preview-window preview-window--ai-chat" aria-hidden="true">
+                      <div className="preview-window-dots">
+                        <div className="preview-dots-left">
+                          <span />
+                          <span />
+                          <span />
                         </div>
+                        <span className="preview-window-url">{project.windowTitle}</span>
+                      </div>
+
+                      <div className="ai-chat-sim">
+                        <div className="ai-chat-bubble ai-chat-bubble--user">
+                          <Mic size={13} />
+                          <span>Audio (0:14) + foto de torta para 30 personas...</span>
+                        </div>
+                        <div className="ai-chat-bubble ai-chat-bubble--agent">
+                          <Bot size={14} />
+                          <span>
+                            <CheckCircle2
+                              size={12}
+                              style={{ display: 'inline', verticalAlign: 'middle', marginRight: '4px' }}
+                            />
+                            180IA: Presupuesto calculado + pedido registrado en 180App
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="preview-metrics-row">
+                        {project.previewStats.map((stat) => (
+                          <div className="preview-mini-box" key={stat.label}>
+                            <span className="preview-mini-label">{stat.label}</span>
+                            <span className="preview-mini-val">{stat.value}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="project-body">
+                  <div className="project-title-row">
+                    {project.productLogo && (
+                      <div className="project-brand-badge" aria-hidden="true">
+                        <img
+                          src={project.productLogo}
+                          alt=""
+                          className="brand-emblem-img"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+                    <h3 className="project-title">{project.title}</h3>
+                  </div>
+
+                  <p className="project-description">{project.summary}</p>
+
+                  <div className="project-highlights">
+                    {project.highlights.map((item) => (
+                      <span className="project-highlight-pill" key={item}>
+                        ✦ {item}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="project-tags">
+                    {project.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+
+                  <div className="project-actions">
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      style={{ width: '100%' }}
+                      onClick={() => openProjectModal(project, 0)}
+                    >
+                      <Eye size={16} />
+                      <span>
+                        {hasVideo
+                          ? 'Ver Demo en Video, Capturas & Arquitectura'
+                          : galleryCount > 1
+                            ? `Explorar ${galleryCount} Capturas & Arquitectura`
+                            : 'Ver Arquitectura & Caso de Estudio'}
+                      </span>
+                    </button>
+
+                    <div className="project-links-row">
+                      {project.links.map((lnk) => (
+                        <a
+                          key={lnk.url}
+                          href={lnk.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`project-link-chip ${lnk.featured ? 'project-link-chip--live' : ''}`}
+                        >
+                          {renderLinkIcon(lnk.kind)}
+                          <span>{lnk.label}</span>
+                        </a>
+                      ))}
+
+                      {project.privateBadges.map((badgeText) => (
+                        <span
+                          key={badgeText}
+                          className="private-repo-badge"
+                          title="Código protegido por propiedad comercial o acuerdo de confidencialidad con cliente"
+                        >
+                          <Lock size={12} aria-hidden="true" />
+                          <span>{badgeText}</span>
+                        </span>
                       ))}
                     </div>
                   </div>
                 </div>
-              )}
-
-              <div className="project-body">
-                <h3 className="project-title">{project.title}</h3>
-                <p className="project-description">{project.summary}</p>
-
-                <div className="project-highlights">
-                  {project.highlights.map((item) => (
-                    <span className="project-highlight-pill" key={item}>
-                      ✦ {item}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="project-tags">
-                  {project.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-
-                <div className="project-actions">
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    style={{ width: '100%' }}
-                    onClick={() => openProjectModal(project)}
-                  >
-                    <Eye size={16} />
-                    <span>
-                      {project.videos?.length > 0
-                        ? 'Ver Demo en Video, Capturas & Arquitectura'
-                        : 'Ver Arquitectura & Caso de Estudio'}
-                    </span>
-                  </button>
-
-                  <div className="project-links-row">
-                    {project.links.map((lnk) => (
-                      <a
-                        key={lnk.url}
-                        href={lnk.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`project-link-chip ${lnk.featured ? 'project-link-chip--live' : ''}`}
-                      >
-                        {renderLinkIcon(lnk.kind)}
-                        <span>{lnk.label}</span>
-                      </a>
-                    ))}
-
-                    {project.privateBadges.map((badgeText) => (
-                      <span
-                        key={badgeText}
-                        className="private-repo-badge"
-                        title="Código protegido por propiedad comercial o acuerdo de confidencialidad con cliente"
-                      >
-                        <Lock size={12} aria-hidden="true" />
-                        <span>{badgeText}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
 
-      {/* Case Study Architecture, Video & Screenshots Modal */}
+      {/* Case Study Architecture, Video & Interactive Auto-Carousel Modal */}
       {selectedProject && (
         <div
           className="modal-overlay"
@@ -320,12 +555,24 @@ const Projects = ({ onSelectService }) => {
         >
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-sticky-head">
-              <div>
-                <span className="modal-eyebrow">{selectedProject.categoryLabel}</span>
-                <h3 id="case-study-modal-title" className="modal-title">
-                  {selectedProject.title}
-                </h3>
+              <div className="modal-head-brand">
+                {selectedProject.productLogo && (
+                  <div className="project-brand-badge project-brand-badge--lg" aria-hidden="true">
+                    <img
+                      src={selectedProject.productLogo}
+                      alt=""
+                      className="brand-emblem-img"
+                    />
+                  </div>
+                )}
+                <div>
+                  <span className="modal-eyebrow">{selectedProject.categoryLabel}</span>
+                  <h3 id="case-study-modal-title" className="modal-title">
+                    {selectedProject.title}
+                  </h3>
+                </div>
               </div>
+
               <button
                 type="button"
                 className="modal-close"
@@ -369,37 +616,103 @@ const Projects = ({ onSelectService }) => {
               </div>
             )}
 
-            {/* Real System Screenshots Gallery */}
+            {/* Real System Screenshots Interactive Auto-Carousel */}
             {currentGalleryImage && (
-              <div className="modal-gallery-block">
+              <div
+                className="modal-gallery-block"
+                onMouseEnter={() => setModalImageHovered(true)}
+                onMouseLeave={() => setModalImageHovered(false)}
+              >
                 <div className="modal-gallery-header">
                   <span className="modal-gallery-label">
-                    <Images size={15} /> Capturas Reales del Sistema
+                    <Images size={15} /> Capturas Reales ({activeImageIndex + 1}/{galleryList.length})
                   </span>
-                  {selectedProject.gallery.length > 1 && (
-                    <div className="modal-gallery-thumbs">
-                      {selectedProject.gallery.map((img, idx) => (
-                        <button
-                          key={img.src}
-                          type="button"
-                          className={`modal-thumb-btn ${activeImageIndex === idx ? 'modal-thumb-btn--active' : ''}`}
-                          onClick={() => setActiveImageIndex(idx)}
-                          aria-label={`Ver captura ${idx + 1}: ${img.caption}`}
-                        >
-                          Captura {idx + 1}
-                        </button>
-                      ))}
+
+                  {galleryList.length > 1 && (
+                    <div className="modal-gallery-arrows">
+                      <button
+                        type="button"
+                        className={`modal-autoplay-btn ${modalAutoPlay ? 'is-playing' : ''}`}
+                        onClick={() => setModalAutoPlay((prev) => !prev)}
+                        aria-pressed={modalAutoPlay}
+                        title={
+                          modalAutoPlay
+                            ? 'Pausar rotación automática'
+                            : 'Activar rotación automática'
+                        }
+                      >
+                        {modalAutoPlay ? <Pause size={13} /> : <Play size={13} />}
+                        <span>{modalAutoPlay ? 'Auto' : 'Pausado'}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        className="modal-nav-arrow"
+                        onClick={() => stepGallery(-1)}
+                        aria-label="Captura anterior"
+                      >
+                        <ChevronLeft size={17} />
+                      </button>
+                      <button
+                        type="button"
+                        className="modal-nav-arrow"
+                        onClick={() => stepGallery(1)}
+                        aria-label="Siguiente captura"
+                      >
+                        <ChevronRight size={17} />
+                      </button>
                     </div>
                   )}
                 </div>
 
+                {galleryList.length > 1 && (
+                  <div className="modal-gallery-thumbs" role="tablist" aria-label="Seleccionar captura">
+                    {galleryList.map((img, idx) => (
+                      <button
+                        key={img.src}
+                        type="button"
+                        role="tab"
+                        aria-selected={activeImageIndex === idx}
+                        className={`modal-thumb-btn ${activeImageIndex === idx ? 'modal-thumb-btn--active' : ''}`}
+                        onClick={() => setActiveImageIndex(idx)}
+                      >
+                        {img.label || `Captura ${idx + 1}`}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
                 <figure className="modal-gallery-figure">
-                  <img
-                    src={currentGalleryImage.src}
-                    alt={currentGalleryImage.caption}
-                    className="modal-gallery-img"
-                    loading="lazy"
-                  />
+                  <div className="modal-gallery-stage">
+                    {currentGalleryImage.videoSrc ? (
+                      <div className="modal-gallery-video-wrap">
+                        <video
+                          key={currentGalleryImage.videoSrc}
+                          src={currentGalleryImage.videoSrc}
+                          poster={currentGalleryImage.src}
+                          className="modal-gallery-brand-video"
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                        />
+                      </div>
+                    ) : (
+                      <img
+                        key={currentGalleryImage.src}
+                        src={currentGalleryImage.src}
+                        alt={currentGalleryImage.caption}
+                        className="modal-gallery-img"
+                      />
+                    )}
+                    {galleryList.length > 1 && modalAutoPlay && !modalImageHovered && !reducedMotion && (
+                      <span
+                        key={`${currentGalleryImage.src}-bar`}
+                        className="modal-autoplay-progress"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
                   <figcaption className="modal-gallery-caption">
                     {currentGalleryImage.caption}
                   </figcaption>

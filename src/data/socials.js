@@ -15,7 +15,7 @@ export const DEV4U_SOCIALS = {
   whatsappNumber: '5493704367202',
   whatsappDisplay: '+54 9 3704 36-7202',
   whatsappUrl: 'https://wa.me/5493704367202',
-  corporateEmail: 'contacto@dev4u.com.ar',
+  corporateEmail: 'dev4u.software@gmail.com',
   founderDirectEmail: 'ginesparker95@gmail.com',
   instagramUrl: 'https://www.instagram.com/dev4u.software/',
   instagramHandle: '@dev4u.software',

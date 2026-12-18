@@ -2,6 +2,9 @@ export const SOLUTIONS_LIST = [
   {
     id: 'caja4u-pos',
     iconKey: 'pos',
+    brandIcon: '/projects/caja4u-mark.webp',
+    brandVideo: '/projects/caja4u-anim.mp4',
+    brandPoster: '/projects/caja4u-logo.webp',
     ribbon: 'Producto Propio · Llave en Mano',
     title: 'Caja4U — Punto de Venta (POS) & ERP Comercial',
     selectOption: 'Caja4U — Punto de Venta (POS) & ERP',
@@ -18,18 +21,18 @@ export const SOLUTIONS_LIST = [
   {
     id: 'ecommerce-saas',
     iconKey: 'ecommerce',
-    ribbon: 'Alta Conversión · B2C & B2B',
-    title: 'E-Commerce B2C, Mayoristas & Catálogos B2B',
-    selectOption: 'E-Commerce B2C / Mayorista o Catálogo B2B',
+    ribbon: 'Alta Conversión · Minorista & Mayorista',
+    title: 'Plataformas E-Commerce Minoristas & Mayoristas',
+    selectOption: 'Tienda E-Commerce Minorista / Mayorista',
     description:
-      'Tiendas online rápidas y escalables con reglas comerciales reales para vender al consumidor final, a revendedores mayoristas o mediante cotización industrial corporativa.',
+      'Tiendas online ultrarrápidas con estética personalizada por marca, listas de precios dinámicas, cobros automatizados y control financiero de inventario en tiempo real.',
     features: [
-      'Listas de precios diferenciadas (minorista, mayorista VIP/volumen y descuento efectivo).',
-      'Modo Catálogo Industrial B2B con solicitudes de cotización (RFQ) y fichas técnicas PDF.',
-      'Cobros con Mercado Pago y sincronización bidireccional de stock con el mostrador físico.',
+      'Listas de precios diferenciadas (minorista, mayorista automático por volumen/VIP y efectivo).',
+      'Panel ejecutivo con KPIs de facturación, stock crítico, capital inmovilizado e importación Excel.',
+      'Cobros con Mercado Pago (Webhooks) y sincronización bidireccional con Caja4U POS.',
     ],
-    tags: ['B2C & Mayorista', 'Catálogo B2B (RFQ)', 'Mercado Pago', 'Sync POS'],
-    ctaLabel: 'Cotizar Tienda / Portal B2B',
+    tags: ['Minorista & Mayorista', 'Mercado Pago', 'Dashboard KPIs', 'Sync Caja4U POS'],
+    ctaLabel: 'Cotizar Tienda Online',
   },
   {
     id: 'ai-agents',
@@ -50,18 +53,18 @@ export const SOLUTIONS_LIST = [
   {
     id: 'custom-web-crm',
     iconKey: 'platform',
-    ribbon: 'Design-to-Code · Sistemas a Medida',
-    title: 'Plataformas Web Corporativas, CMS & CRM a Medida',
-    selectOption: 'Plataforma Web Corporativa, CMS & CRM a Medida',
+    ribbon: 'Sistemas a Medida · B2B, CMS & CRM',
+    title: 'Plataformas Corporativas, Portales B2B (RFQ) & CRM',
+    selectOption: 'Plataforma Corporativa, Portal B2B (RFQ) o CRM a Medida',
     description:
-      'Plataformas comerciales diseñadas desde Figma hasta producción en Laravel 13 + Livewire 3 para concesionarias, empresas multi-sucursal y operaciones de servicios.',
+      'Sistemas web diseñados a medida para industrias, distribuidoras técnicas y concesionarias multi-sucursal con flujos comerciales propios y backoffice ejecutivo.',
     features: [
-      'Catálogos avanzados multidivisa (ARS/USD), comparadores y cartelería PDF con QR para salón.',
-      'Paneles administrativos seguros (RBAC) y tableros CRM Kanban con bitácora comercial.',
-      'Enrutamiento inteligente de leads hacia WhatsApp por sucursal/rubro y analítica en vivo.',
+      'Portales industriales B2B con pliegos de cotización (RFQ sin login), fichas PDF y gestión de obras.',
+      'Catálogos multidivisa (ARS/USD) desde Figma, comparadores y cartelería PDF con QR para salón.',
+      'Backoffice con pipeline de presupuestos, CRM Kanban, exportación CSV/A4 y conector API POS.',
     ],
-    tags: ['Figma a Laravel 13', 'CRM Kanban', 'Cartelería PDF/QR', 'Analítica Comercial'],
-    ctaLabel: 'Desarrollar Plataforma a Medida',
+    tags: ['Portal B2B (RFQ)', 'Figma a Laravel 13', 'CRM Kanban', 'Backoffice & API POS'],
+    ctaLabel: 'Desarrollar Sistema a Medida',
   },
 ];
 

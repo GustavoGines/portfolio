@@ -9,9 +9,9 @@ export const IMPACT_METRICS = [
   {
     id: 'prod-ecosystems',
     prefix: '',
-    value: '4',
-    label: 'Ecosistemas en Producción',
-    detail: 'ERP/POS Fiscal, SaaS Multi-Tenant, Automotriz CRM e IA',
+    value: '5',
+    label: 'Ecosistemas Desarrollados',
+    detail: 'POS/ERP Fiscal, SaaS Multi-Tenant, Portal Industrial B2B, Automotriz CRM e IA',
   },
   {
     id: 'automated-tests',

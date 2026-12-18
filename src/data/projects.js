@@ -2,13 +2,15 @@ export const PROJECT_CATEGORIES = [
   'Todos',
   'POS & ERP',
   'SaaS E-Commerce',
-  'Plataformas & CRM',
+  'Portales B2B & CRM',
   'IA & Mobile',
 ];
 
 export const PROJECTS_DATA = [
   {
     id: 'caja4u-pos-erp',
+    featuredWide: true,
+    productLogo: '/projects/caja4u-mark.webp',
     filterCategory: 'POS & ERP',
     categoryLabel: 'Producto Propio SaaS / On-Premise · Desktop & Mobile ERP',
     statusBadge: 'v2.2.7 · En Producción',
@@ -18,12 +20,23 @@ export const PROJECTS_DATA = [
     windowTitle: 'Caja4U Desktop · Facturación ARCA + Multi-Caja LAN',
     gallery: [
       {
+        group: 'App Desktop',
+        label: 'Suscripción & +16 Módulos',
         src: '/projects/caja4u-ui.webp',
         caption: 'Caja4U Desktop — Panel de Licencia Premium y +16 módulos operativos',
       },
       {
-        src: '/projects/caja4u-cover.webp',
-        caption: 'Identidad oficial Caja4U Punto de Venta by Dev4U',
+        group: 'App Desktop',
+        label: 'Finanzas & Historial de Caja',
+        src: '/projects/caja4u-finanzas.webp',
+        caption: 'Caja4U Desktop — Control en tiempo real de ingresos, egresos, balance por turno y exportación a Excel',
+      },
+      {
+        group: 'Identidad',
+        label: 'Animación Oficial Caja4U',
+        src: '/projects/caja4u-logo.webp',
+        videoSrc: '/projects/caja4u-anim.mp4',
+        caption: 'Identidad animada oficial de Caja4U — Punto de Venta by Dev4U',
       },
     ],
     videos: [
@@ -117,100 +130,260 @@ export const PROJECTS_DATA = [
   {
     id: 'saas-ecommerce-multitenant',
     filterCategory: 'SaaS E-Commerce',
-    categoryLabel: 'Arquitectura SaaS Multi-Tienda · G3 Tecnología en Vivo + Tenants B2C/B2B (JCG, Maza)',
-    statusBadge: '158 Tests CI · En Producción',
+    categoryLabel: 'Arquitectura SaaS Multi-Tienda (Minorista & Mayorista) · G3 Tecnología + JCG Electrónica',
+    statusBadge: '158 Tests CI · G3 en Vivo',
     previewTheme: 'ecommerce',
     previewImage: '/projects/g3-tecnologia.webp',
-    previewAlt: 'Captura real en vivo de G3 Tecnología (g3tecnologia.com.ar) corriendo sobre SaaS Multi-Tenant Dev4U',
-    windowTitle: 'https://g3tecnologia.com.ar · saas-multitenant',
+    previewAlt: 'Captura real de G3 Tecnología (g3tecnologia.com.ar) en la plataforma SaaS Multi-Tenant de Dev4U',
+    windowTitle: 'https://g3tecnologia.com.ar · SaaS Multi-Tenant (G3 + JCG)',
     gallery: [
       {
+        group: 'G3 Tecnología',
+        label: 'G3 · Portada Dark',
         src: '/projects/g3-tecnologia.webp',
-        caption: 'G3 Tecnología (g3tecnologia.com.ar) — Tienda B2C activa en producción (tema tech-dark)',
+        caption: 'Tenant 1 — G3 Tecnología (g3tecnologia.com.ar): Tienda activa en producción con tema tech-dark',
       },
       {
-        src: '/projects/maza-b2b.webp',
-        caption: 'Maza Electricidad — Portal Catálogo Industrial B2B con cotizador RFQ "Mi Consulta"',
+        group: 'G3 Tecnología',
+        label: 'G3 · Tienda & 10% OFF',
+        src: '/projects/g3-tienda.webp',
+        caption: 'G3 Tecnología — Catálogo reactivo con filtros laterales y regla automática de 10% OFF en efectivo/transferencia',
       },
       {
-        src: '/projects/maza-admin.webp',
-        caption: 'Acceso Backoffice Administrativo aislado por Tenant',
+        group: 'JCG Electrónica',
+        label: 'JCG · Portada Light',
+        src: '/projects/jcg-hero.webp',
+        caption: 'Tenant 2 — JCG Electrónica: Mismo motor SaaS renderizando tema modern-light con buscador directo por modelo',
+      },
+      {
+        group: 'JCG Electrónica',
+        label: 'JCG · Regla Volumen',
+        src: '/projects/jcg-promo.webp',
+        caption: 'JCG Electrónica — Promoción inteligente que habilita lista Mayorista permanente al superar 10 unidades',
+      },
+      {
+        group: 'JCG Electrónica',
+        label: 'JCG · Lista Mayorista',
+        src: '/projects/jcg-mayorista.webp',
+        caption: 'JCG Electrónica — Catálogo aplicando precios mayoristas dinámicos, alertas "¡Quedan 2!" y stock en vivo',
+      },
+      {
+        group: 'Panel Admin',
+        label: 'Admin · KPIs & Ingresos',
+        src: '/projects/saas-dashboard.webp',
+        caption: 'Panel de Control SaaS — Facturación mensual, caja de hoy, ticket promedio, pedidos colgados y curva de 30 días',
+      },
+      {
+        group: 'Panel Admin',
+        label: 'Admin · Stock & Capital',
+        src: '/projects/saas-ordenes-stock.webp',
+        caption: 'Panel de Control SaaS — Últimas órdenes, ranking de más vendidos, alertas de stock crítico y capital inmovilizado',
+      },
+      {
+        group: 'Panel Admin',
+        label: 'Admin · Sync Caja4U POS',
+        src: '/projects/saas-catalogo-sync.webp',
+        caption: 'Gestión de Catálogo SaaS — Control de costos, precios de lista y sincronización automática con Caja4U POS',
+      },
+    ],
+    videos: [],
+    title: 'Plataforma SaaS E-Commerce Multi-Tenant (G3 Tecnología & JCG Electrónica)',
+    summary:
+      'Motor SaaS Multi-Tienda sobre Laravel 13, Livewire 3/Volt y stancl/tenancy v3 que opera comercios minoristas y mayoristas con identidades visuales independientes (tech-dark en G3 Tecnología y modern-light en JCG Electrónica), panel financiero de salud del negocio y sincronización con Caja4U POS.',
+    highlights: [
+      'Temas tech-dark (G3) & modern-light (JCG)',
+      'Precios Minorista, Mayorista por Volumen & Efectivo',
+      'Panel KPIs + Capital Inmovilizado + 158 Tests CI',
+    ],
+    tags: [
+      'Laravel 13',
+      'Livewire 3 / Volt',
+      'stancl/tenancy v3',
+      'Mercado Pago Webhooks',
+      'Mayorista / Minorista',
+      'POS Sync API',
+      'PHPUnit (158 Tests)',
+      'PHPStan',
+    ],
+    quoteOption: 'Tienda E-Commerce Minorista / Mayorista',
+    links: [
+      {
+        label: 'Ver Tienda en Vivo (g3tecnologia.com.ar)',
+        url: 'https://g3tecnologia.com.ar/',
+        kind: 'live',
+        featured: true,
+      },
+    ],
+    privateBadges: ['JCG Electrónica · Próximo Lanzamiento', 'Repositorio SaaS Privado'],
+    caseStudy: {
+      challenge:
+        'Operar múltiples tiendas online minoristas y mayoristas (G3 Tecnología en smartphones/hardware y JCG Electrónica en electrónica y controles mayoristas) bajo una única base de código mantenible, asegurando aislamiento total de datos por tienda, estética propia por marca y stock unificado con el punto de venta físico.',
+      architectureBlocks: [
+        {
+          heading: 'Multi-Tenancy Aislado & Motor Dual de Temas (stancl/tenancy v3)',
+          detail:
+            'Base de datos, caché, sesiones y almacenamiento 100% aislados por dominio, permitiendo que G3 Tecnología opere en vivo con estética tech-dark y JCG Electrónica utilice el tema modern-light sobre el mismo núcleo.',
+        },
+        {
+          heading: 'PricingService Centralizado (Minorista, Mayorista & Efectivo)',
+          detail:
+            'Única fuente de verdad para precios minoristas, desbloqueo automático de lista mayorista (por volumen de compra o cuenta VIP) y descuentos en efectivo/transferencia, integrado con Mercado Pago (Preferencias + Webhooks), Google OAuth e importación masiva Excel.',
+        },
+        {
+          heading: 'Panel Ejecutivo de Salud del Negocio & Sync Caja4U POS',
+          detail:
+            'Dashboard con facturación del mes, caja diaria, ticket promedio, pedidos sin atender (>24h), valorización del capital inmovilizado, stock crítico y sincronización bidireccional vía API REST / Webhooks firmados con Caja4U POS.',
+        },
+        {
+          heading: 'Calidad Verificada & Hardening en CI/CD',
+          detail:
+            '158 tests automatizados (21.632 assertions en PHPUnit 12), análisis estático PHPStan (0 errores), cifrado SafeEncrypted en DB y protección anti-SSRF en webhooks.',
+        },
+      ],
+      results:
+        'Plataforma SaaS en producción real (g3tecnologia.com.ar) lista para escalar múltiples comercios minoristas/mayoristas con control financiero completo y cero regresiones.',
+    },
+  },
+  {
+    id: 'maza-electricidad-b2b',
+    filterCategory: 'Portales B2B & CRM',
+    categoryLabel: 'Plataforma Corporativa Industrial B2B · Catálogo Técnico, Obras & Backoffice RFQ',
+    statusBadge: 'Sistema B2B · Release Lista',
+    previewTheme: 'automotive',
+    previewImage: '/projects/maza-public-hero.webp',
+    previewAlt: 'Captura real de Maza Electricidad — Plataforma Industrial B2B y Backoffice desarrollada por Dev4U',
+    windowTitle: 'Maza Electricidad · Portal Industrial B2B + Backoffice RFQ',
+    gallery: [
+      {
+        group: 'Sitio Público',
+        label: 'Pública · Portada Industrial',
+        src: '/projects/maza-public-hero.webp',
+        caption: 'Sitio Público — Portada segmentada por Unidad de Negocio (Empresas, Organismos/Cooperativas y Residencial) con buscador ⌘K',
+      },
+      {
+        group: 'Sitio Público',
+        label: 'Pública · Marcas & Equipos',
+        src: '/projects/maza-public-destacados.webp',
+        caption: 'Sitio Público — Fabricantes homologados IEC/IRAM (ABB, Finder, Prysmian, Schneider, Siemens, WEG) y fichas con SKU técnico',
+      },
+      {
+        group: 'Sitio Público',
+        label: 'Pública · Catálogo Técnico',
+        src: '/projects/maza-public-catalogo.webp',
+        caption: 'Sitio Público — Catálogo Industrial filtrable por código SKU, rubro electromecánico y fabricante sin requerir login',
+      },
+      {
+        group: 'Sitio Público',
+        label: 'Pública · Pliego "Mi Consulta"',
+        src: '/projects/maza-public-rfq-drawer.webp',
+        caption: 'Sitio Público — Drawer interactivo de Pliego B2B / RFQ ("Mi Consulta") para presupuestar equipos y materiales en 2 pasos',
+      },
+      {
+        group: 'Sitio Público',
+        label: 'Pública · Licitaciones & Mapa',
+        src: '/projects/maza-public-licitaciones.webp',
+        caption: 'Sitio Público — Canal de obras/licitaciones, geolocalización de Casa Central y arquitectura institucional completa',
+      },
+      {
+        group: 'Backoffice Admin',
+        label: 'Admin · Panel Ejecutivo',
+        src: '/projects/maza-admin-dashboard.webp',
+        caption: 'Backoffice B2B — Centro de Control con KPIs en vivo, Pipeline de estado de solicitudes y telemetría comercial de 14 días',
+      },
+      {
+        group: 'Backoffice Admin',
+        label: 'Admin · Demanda Técnica',
+        src: '/projects/maza-admin-demanda.webp',
+        caption: 'Backoffice B2B — Bandeja reciente de pliegos corporativos (COT-2026-*) y ranking de equipos industriales más cotizados',
+      },
+      {
+        group: 'Backoffice Admin',
+        label: 'Admin · Pliegos PDF & CSV',
+        src: '/projects/maza-admin-cotizaciones.webp',
+        caption: 'Backoffice B2B — Gestión unificada de Pliegos (COT) y Consultas (CON) con búsqueda por CUIT, impresión PDF A4 y exportación CSV',
+      },
+      {
+        group: 'Backoffice Admin',
+        label: 'Admin · CMS de Obras',
+        src: '/projects/maza-admin-obras.webp',
+        caption: 'Backoffice B2B — Gestor del portfolio de obras de ingeniería (Subestaciones, Celdas SF6, Alumbrado LED) y destacados en Home',
+      },
+      {
+        group: 'Backoffice Admin',
+        label: 'Admin · API & Webhooks POS',
+        src: '/projects/maza-admin-pos-api.webp',
+        caption: 'Backoffice B2B — Conector API REST (/api/v1/*) y Webhooks firmados con HMAC-SHA256 para sincronizar stock con el POS físico',
       },
     ],
     videos: [
       {
         id: '0P8pDS0zUMY',
-        tabLabel: 'Demo Plataforma B2B — Maza Electricidad (3:19)',
+        tabLabel: 'Recorrido Plataforma B2B & Backoffice (3:19)',
         title: 'Propuesta Plataforma Web B2B y Panel de Gestión — Maza Electricidad | Dev4U',
         watchUrl: 'https://www.youtube.com/watch?v=0P8pDS0zUMY',
         embedUrl: 'https://www.youtube.com/embed/0P8pDS0zUMY',
       },
     ],
-    title: 'Plataforma SaaS E-Commerce Multi-Tenant (B2C Minorista/Mayorista & B2B Industrial)',
+    title: 'Maza Electricidad — Plataforma Corporativa Industrial B2B, Pliegos RFQ & Backoffice',
     summary:
-      'Evolución desde un e-commerce individual hacia una plataforma SaaS Multi-Tenant sobre Laravel 13, Livewire 3/Volt y stancl/tenancy v3. Soporta tiendas B2C/mayoristas con Mercado Pago y portales industriales B2B de cotización (RFQ), sincronizados bidireccionalmente con Caja4U POS.',
+      'Ecosistema web independiente diseñado a medida para ingeniería y provisión eléctrica industrial (IRAM/AEA/IEC). Combina un portal técnico con armado de pliegos de cotización sin registro ("Mi Consulta") y un Backoffice B2B completo con pipeline comercial, CMS de obras e integración API/HMAC con POS.',
     highlights: [
-      'Multi-Tenancy aislado por dominio',
-      'Precios B2C/Mayorista + Portal B2B RFQ',
-      '158 Tests (21.632 assertions) & PHPStan',
+      'UX Editorial Industrial + Buscador ⌘K',
+      'Pliegos RFQ (COT-*) con PDF A4 & CSV',
+      'Backoffice Pipeline + CMS Obras + API POS',
     ],
     tags: [
       'Laravel 13',
-      'Livewire 3 / Volt',
-      'Multi-Tenancy',
-      'Mercado Pago API',
-      'B2B RFQ',
-      'POS Sync API',
-      'PHPUnit (158 Tests)',
-      'PHPStan',
+      'Livewire 3',
+      'Alpine.js',
+      'Tailwind CSS',
+      'B2B RFQ Pipeline',
+      'PDF A4 & CSV',
+      'CMS Obras',
+      'API REST & HMAC POS',
     ],
-    quoteOption: 'E-Commerce B2C / Mayorista o Catálogo B2B',
+    quoteOption: 'Plataforma Corporativa, Portal B2B (RFQ) o CRM a Medida',
     links: [
       {
-        label: 'Ver Tienda en Vivo (G3 Tecnología)',
-        url: 'https://g3tecnologia.com.ar/',
-        kind: 'live',
-        featured: true,
-      },
-      {
-        label: 'Demo Video B2B (Maza · 3:19)',
+        label: 'Ver Video Demo B2B (3:19)',
         url: 'https://www.youtube.com/watch?v=0P8pDS0zUMY',
         kind: 'youtube',
+        featured: true,
       },
     ],
-    privateBadges: ['Repositorio SaaS Privado'],
+    privateBadges: ['Repositorio Privado de Cliente'],
     caseStudy: {
       challenge:
-        'Operar múltiples comercios de rubros muy distintos (electrónica minorista/mayorista e industria eléctrica B2B) bajo una única base de código mantenible, garantizando aislamiento total de datos, cero regresión entre clientes y stock unificado con el punto de venta físico.',
+        'Una empresa de ingeniería y materiales eléctricos de media/baja tensión atiende a constructoras, cooperativas eléctricas, organismos estatales y desarrollos residenciales: requiere una interfaz técnica de alta autoridad (muy distinta a una tienda minorista) para armar pliegos de obra y gestionar cotizaciones complejas.',
       architectureBlocks: [
         {
-          heading: 'Multi-Tenancy Aislado (stancl/tenancy v3)',
+          heading: 'Portal Técnico Industrial & Unidades de Negocio',
           detail:
-            'Base de datos, caché, sesiones, almacenamiento y motor de temas independientes por dominio: G3 Tecnología actualmente activo en vivo (tech-dark), junto a entornos configurados para JCG Electrónica (modern-light) y Maza Electricidad (catálogo industrial B2B).',
+            'Diseño editorial propio segmentado en Empresas Privadas, Organismos Estatales/Cooperativas y Soluciones Residenciales; catálogo de fabricantes certificados (ABB, Finder, Prysmian, Schneider, Siemens, WEG) con filtros por código SKU, normativa IEC/IRAM y buscador instantáneo (⌘K).',
         },
         {
-          heading: 'Reglas de Negocio Duales (B2C + B2B RFQ)',
+          heading: 'Motor de Pliegos B2B ("Mi Consulta" / RFQ Sin Fricción)',
           detail:
-            'PricingService centralizado como única fuente de verdad (listas minorista, mayorista VIP/por volumen y descuento efectivo/transferencia), checkout con Mercado Pago (Preferencias + Webhooks), Google OAuth e importación masiva Excel; más modo Catálogo Industrial B2B con drawer "Mi Consulta", solicitudes de cotización transaccionales (COT-2026-XXXX), fichas técnicas PDF, despacho SMTP asíncrono y derivación a WhatsApp.',
+            'Drawer interactivo en 2 pasos donde ingenieros o compradores suman transformadores, grupos electrógenos o tableros sin obligación de login, generando pliegos trazables (COT-2026-XXXX) con notificación asíncrona y derivación sectorizada (Ventas Materiales vs. Obras y Proyectos).',
         },
         {
-          heading: 'Omnicanalidad POS & Hardening de Seguridad',
+          heading: 'Centro de Control Backoffice B2B & CMS de Obras',
           detail:
-            'API REST /api/v1 y webhooks asíncronos bidireccionales con Caja4U POS (PosSyncLog), cifrado de secretos en DB (SafeEncrypted), protección anti-SSRF (WebhookUrlValidator) y cabeceras estrictas de seguridad.',
+            'Panel ejecutivo con KPIs, pipeline visual de estados (Nuevas, En proceso técnico, Presupuesto enviado, Cerradas), ranking de demanda técnica por equipo, búsqueda por CUIT, impresión de hojas A4/PDF, exportación CSV y gestor CMS de obras y proyectos (PRJ-*).',
         },
         {
-          heading: 'Calidad Verificada en Integración Continua',
+          heading: 'Conector API REST & Webhooks HMAC-SHA256 para POS Local',
           detail:
-            '158 tests automatizados (21.632 assertions en PHPUnit 12), análisis estático PHPStan con 0 errores, Laravel Pint y auditoría continua de vulnerabilidades (CVEs).',
+            'Módulo nativo de integración con tienda física mediante endpoints /api/v1/health y /api/v1/inventory/update, generación de API Access Tokens y firma criptográfica HMAC-SHA256 en webhooks salientes.',
         },
       ],
       results:
-        'Arquitectura SaaS en producción que permite incorporar nuevos comercios B2C o distribuidoras B2B con aislamiento estricto, stock omnicanal sincronizado y despliegues libres de regresiones.',
+        'Plataforma B2B integral lista para operar que digitaliza de punta a punta la recepción de pliegos técnicos, licitaciones y exhibición de obras de ingeniería.',
     },
   },
   {
     id: 'motos-de-la-cruz',
-    filterCategory: 'Plataformas & CRM',
+    filterCategory: 'Portales B2B & CRM',
     categoryLabel: 'Plataforma Comercial a Medida · Design-to-Code (Figma) · CRM',
     statusBadge: 'Multi-Sucursal · Release Lista',
     previewTheme: 'automotive',
@@ -219,10 +392,14 @@ export const PROJECTS_DATA = [
     windowTitle: 'Moto’s de la Cruz · Catálogo Multidivisa + CRM Kanban',
     gallery: [
       {
+        group: 'Sitio Público',
+        label: 'Portada Comercial',
         src: '/projects/motos-delacruz.webp',
         caption: 'Portada comercial Design-to-Code desde Figma con carrito de consulta y asesor WhatsApp',
       },
       {
+        group: 'Sitio Público',
+        label: 'Ficha & Galería',
         src: '/projects/motos-galeria.webp',
         caption: 'Ficha de vehículo interactiva con galería detallada de terminaciones',
       },
@@ -236,7 +413,7 @@ export const PROJECTS_DATA = [
         embedUrl: 'https://www.youtube.com/embed/lw-ITSxkO_A',
       },
     ],
-    title: 'Motos de la Cruz (Turbo S.R.L.) — Plataforma Automotriz Multi-Rubro, CMS & CRM',
+    title: "Moto's de la Cruz (Turbo S.R.L.) — Plataforma Automotriz Multi-Rubro, CMS & CRM",
     summary:
       'Plataforma comercial integral para concesionaria líder en Formosa (Motos, Autos y Bicicletas). Construida en Laravel 13 (PHP 8.4) y Livewire 3 implementando fielmente su Design System en Figma, con catálogo multidivisa, toma de usados, cartelería QR para salón, CMS y CRM Kanban.',
     highlights: [
@@ -254,7 +431,7 @@ export const PROJECTS_DATA = [
       'Chart.js',
       'RBAC Security',
     ],
-    quoteOption: 'Plataforma Web Corporativa, CMS & CRM a Medida',
+    quoteOption: 'Plataforma Corporativa, Portal B2B (RFQ) o CRM a Medida',
     links: [
       {
         label: 'Ver Demo Web + Panel (8:06)',
